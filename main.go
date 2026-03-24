@@ -76,10 +76,13 @@ func main() {
 		check(err)
 		path, err = fzf(homeDir, ignores)
 		check(err)
-	} else if bool, _ := dirExists(os.Args[1]); bool {
+	} else if b, _ := dirExists(os.Args[1]); b {
 		path, err = fzf(os.Args[1], ignores)
 		check(err)
 	} else if *gotoPtr {
+		if len(os.Args) == 3 {
+			homeDir = os.Args[2]
+		}
 		path, err = fzf(homeDir, ignores)
 		check(err)
 		fmt.Print(path)
