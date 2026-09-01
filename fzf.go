@@ -32,7 +32,7 @@ func fzf(root string, ignores []string) (string, error) {
 		}
 		findArgs = append(findArgs, ")", "-prune", "-o")
 	}
-	findArgs = append(findArgs, "-type", "d")
+	findArgs = append(findArgs, "-type", "d,l")
 
 	findCmd := exec.CommandContext(ctx, "find", findArgs...)
 	fzfCmd := exec.CommandContext(ctx, "fzf")
