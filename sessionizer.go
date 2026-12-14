@@ -14,6 +14,9 @@ func simpleSessionizer(root string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	if sessionExists(base) {
+		return base, nil
+	}
 	cmd := exec.Command("tmux", "new-session", "-d", "-c", root, "-s", base)
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
@@ -52,6 +55,10 @@ func createSessions(path string, sessions []*Session) (string, error) {
 		// Attach to the first session
 		if i == 0 {
 			attach = name
+		}
+
+		if sessionExists(name) {
+			continue
 		}
 
 		// Default window (with its panes)

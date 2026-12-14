@@ -13,7 +13,7 @@ func fzf(root string, ignores []string) (string, error) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	findArgs := []string{root}
+	findArgs := []string{root, "/mnt/hdd0"}
 	numIgnores := len(ignores)
 	if numIgnores > 0 {
 		findArgs = append(findArgs, "(")

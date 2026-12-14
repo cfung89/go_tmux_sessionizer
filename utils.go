@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 )
@@ -49,6 +50,10 @@ func insideTmux() bool {
 		return false
 	}
 	return true
+}
+
+func sessionExists(name string) bool {
+	return exec.Command("tmux", "has-session", "-t", name).Run() == nil
 }
 
 func getSName(root string) (string, error) {
